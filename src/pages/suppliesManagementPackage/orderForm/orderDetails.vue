@@ -29,9 +29,7 @@
 				</div>
 			</div>
 			<div class="order-details-center">
-				<div class="empty-info" v-show="materialList.length == 0">
-					<van-empty description="暂无产品" />
-				</div>
+                <van-empty v-show="materialList.length == 0" description="暂无产品" />
 				<div class="product-list" v-for="(item) in materialList" :key="item.productName">
 					<div class="product-left">
                         <img :src="item['images'] && item['images'].length > 0 ? item['images'][0] : productDefaultImage" />
@@ -128,6 +126,58 @@
 					</div>
 				</div>
 			</div>
+              <div class="order-details-title" v-show="orderMessage['status'] == 50">
+				<div class="content-top-left">
+					<span>退货清单</span>
+				</div>
+			</div>
+			<div class="order-details-center" v-show="orderMessage['status'] == 50">
+				<van-empty v-show="returnOrderListMessage['list'].length == 0" description="暂无退货产品" />
+				<div class="product-list" v-for="(item) in returnOrderListMessage['list']" :key="item.productName">
+					<div class="product-left">
+                        <img :src="item['images'] && item['images'].length > 0 ? item['images'][0] : productDefaultImage" />
+					</div>
+					<div class="product-center">
+						<div class="product-name">
+							<span>
+								{{ item.productName }}
+							</span>
+						</div>
+						<div class="product-specification">
+							<div class="product-specification-left">
+								<span>
+									{{ item.productStandard ? item.productStandard : '无' }}
+								</span>
+							</div>
+							<div class="product-specification-right">
+								<span>￥</span>
+								<span>
+									{{ formatPrice(item.productPrice) }}
+								</span>
+								<span>
+									{{ `/${item.productUnitName}` }}
+								</span>
+							</div>
+						</div>
+					</div>
+					<div class="product-right">
+						<div class="product-number-box">
+							<span>数量:</span>
+							<span>{{ formatCount(item.count) }}</span>
+						</div>
+						<div class="product-total-price">
+							<span>总额:</span>
+							<span>{{ `￥${formatPrice(item.totalPrice)}` }}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+            <div class="total-prices" v-show="orderMessage['status'] == 50 && returnOrderListMessage['list'].length > 0">
+				<div class="total-prices-right">
+					<span>合计:</span>
+					<span>{{ `￥${formatPrice(allReturnProductPrice)}` }}</span>
+				</div>
+			</div>
             <div class="order-status-record">
 				<div class="order-status-record-text">
 					<span>订单状态记录:</span>
@@ -189,7 +239,7 @@
 <script>
 import NavBar from "@/components/NavBar";
 import { mapGetters, mapMutations } from "vuex";
-import { getPlanOrder, queryorderOperationLog, getSaleReturnPage } from '@/api/suppliesManagement/materialApplicationOrderForm.js'
+import { getPlanOrder, queryorderOperationLog, getSaleReturnPage, getSaleReturnList } from '@/api/suppliesManagement/materialApplicationOrderForm.js'
 import {mixinsDeviceReturn} from '@/mixins/deviceReturnFunction'
 import SOtime from '@/common/js/SOtime.js'
 export default {
@@ -203,6 +253,7 @@ export default {
         loadingShow: false,
         infoText: '加载中...',
         allChooseProductPrice: 0,
+        allReturnProductPrice: 0,
         orderId: '',
         sourcePath: '',
         saleReturnOrderList: [],
@@ -210,7 +261,10 @@ export default {
         productDefaultImage: require('@/common/images/home/revocation-info-icon.png'),
         orderMessage: {},
         materialList: [],
-        orderStatusRecordList: []
+        orderStatusRecordList: [],
+        returnOrderListMessage: {
+            list: []
+        }
     }
   },
 
@@ -264,16 +318,6 @@ export default {
 
     onClickLeft () {
         this.$router.push({path: this.sourcePath})
-    },
-
-    // 求和函数(计算所有添加产品总数量)
-    reduceTotal() {
-        let targetMsg = this.chooseMaterialList.filter((item) => {
-            return item.quantity > 0
-        });
-        this.allChooseProductPrice = targetMsg.reduce((accumulator, currentValue) => {
-            return accumulator + currentValue.totalPrice
-        }, 0)
     },
 
     //任务状态转换
@@ -461,11 +505,33 @@ export default {
         })
     },
 
-    // 并行查询订单详情、订单操作记录、出货单列表
+    // 查询退货单列表
+    getSaleReturnListEvent() {
+        return new Promise((resolve,reject) => {
+            getSaleReturnList(this.orderId).then((res) => {
+                this.loadingText = '';
+                this.loadingShow = false;
+                if ( res && res.data.code == 0) {
+                    resolve(res.data.data)
+                } else {
+                    reject(res.data.msg);
+                    this.$dialog.alert({
+                      message: `${res.data.msg}`,
+                      closeOnPopstate: true
+                    }).then(() => {})
+                }
+            })
+            .catch((err) => {
+                reject(err)
+            })
+        })
+    },
+
+    // 并行查询订单详情、订单操作记录、出货单列表、退货单列表
 	parallelFunction () {
         this.loadingShow = true;
         this.infoText = '加载中···';
-        Promise.all([this.getPlanOrderEvent(),this.queryorderOperationLogEvent(),this.getSaleReturnPageEvent()])
+        Promise.all([this.getPlanOrderEvent(),this.queryorderOperationLogEvent(),this.getSaleReturnPageEvent(),this.getSaleReturnListEvent()])
         .then((res) => {
             this.loadingShow = false;
             this.infoText = '';
@@ -473,7 +539,7 @@ export default {
                 this.saleReturnOrderList = [];
                 this.orderStatusRecordList = [];
                 this.orderMessage = {};
-                let [item1,item2,item3] = res;
+                let [item1,item2,item3,item4] = res;
                 if (item1) {
                     this.orderMessage = item1;
                     this.materialList = this.orderMessage['items'];
@@ -498,6 +564,17 @@ export default {
                         });
                         this.isShowNoData = false
                     }
+                };
+                if (item4) {
+                    // 合并每条退货单里的产品清单
+                    this.returnOrderListMessage['list'] = [];
+                    for (let item of item4) {
+                        this.returnOrderListMessage['list'] = this.returnOrderListMessage['list'].concat(item['items']);
+                    };
+                    // 计算总退货价格
+                    this.allReturnProductPrice = item4.reduce((accumulator, currentValue) => {
+                        return accumulator + currentValue.totalPrice
+                    }, 0)
                 }
             }
         })
@@ -640,7 +717,10 @@ export default {
             background: #F0F2FE;
             overflow: auto;
             position: relative;
+            min-height: 77px;
             /deep/ .van-empty {
+                width: 100%;
+                height: 100%;
                 position: absolute;
                 top: 50%;
                 left: 50%;
@@ -733,6 +813,25 @@ export default {
                 }
             }
         };
+        .total-prices {
+			 width: 97%;
+			 height: 40px;
+			 padding: 0 6px;
+			 box-sizing: border-box;
+			 display: flex;
+			 align-items: center;
+			 justify-content: flex-end;
+			 margin: 0 auto;
+			 .total-prices-right {
+				>span {
+				 font-size: 14px;
+				 color: #E86F50;
+				 &:nth-child(1) {
+					 margin-right: 4px;
+				 }
+				} 
+			 }
+		};
         .order-message {
             margin: 10px 0;
             padding: 0 8px;
@@ -932,6 +1031,7 @@ export default {
             padding: 0 6px;
             box-sizing: border-box;
             margin-bottom: 6px;
+            margin-top: 10px;
             .order-status-record-text {
                 margin-bottom: 10px;
                 padding: 0 2px;

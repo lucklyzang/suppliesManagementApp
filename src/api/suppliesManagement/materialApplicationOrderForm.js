@@ -311,4 +311,12 @@ export function getStockCheckRecord(id) {
 	})
 }
 
+// 根据订单查询退货单
+export function getSaleReturnList(id) {
+	return request({
+	    url: `/spd/admin-api/erp/sale-return/list-by-order-id?orderId=${id}`,
+	    method: 'get'
+	  })
+}
+
 

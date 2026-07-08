@@ -142,7 +142,7 @@
                 </div>
                 <div class="delivery-time-content">{{ orderMessage['deliveryTime'] }}</div>
             </div>
-            <div class="dashed-box">
+            <div class="dashed-box"> 
                 <span class="circle-box"></span>
             </div>
             <div class="changing-refunding-message">
