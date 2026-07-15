@@ -143,7 +143,7 @@
             </div>
         </van-dialog>
     </div>
-      <!-- 撤销确认送货单弹框	 -->
+    <!-- 撤销确认送货单弹框	 -->
     <div class="revocation-delivery-order-modal">
         <van-dialog v-model="revocationDeliveryOrderModalShow" :showConfirmButton="false">
             <div class="evaluate-model-content">
