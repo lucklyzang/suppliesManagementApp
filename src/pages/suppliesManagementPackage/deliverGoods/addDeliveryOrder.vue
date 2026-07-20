@@ -262,6 +262,7 @@ export default {
       remarkValue: '',
       noSelectedImage: require('@/common/images/home/no-selected.png'),
       selectedImage: require("@/common/images/home/selected.png"),
+      productDefaultImage: require('@/common/images/home/revocation-info-icon.png'),
       orderId: '',
       orderNo: '',
       temporaryOrderNo: '',
