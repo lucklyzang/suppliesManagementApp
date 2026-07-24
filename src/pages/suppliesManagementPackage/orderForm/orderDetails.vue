@@ -133,7 +133,7 @@
 			</div>
 			<div class="order-details-center" v-show="orderMessage['status'] == 50">
 				<van-empty v-show="returnOrderListMessage['list'].length == 0" description="暂无退货产品" />
-				<div class="product-list" v-for="(item) in returnOrderListMessage['list']" :key="item.productName">
+				<div class="product-list" v-for="(item) in returnOrderListMessage['list']" :key="item.id">
 					<div class="product-left">
                         <img :src="item['images'] && item['images'].length > 0 ? item['images'][0] : productDefaultImage" />
 					</div>
