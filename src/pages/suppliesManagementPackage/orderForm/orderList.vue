@@ -63,7 +63,7 @@
 								<span>{{ item.createTime }}</span>
 							</div>
 							<div class="create-delivery-date-left">
-								<span>交货日期:</span>
+								<span>下单日期:</span>
 								<span>{{ item.orderTime }}</span>
 							</div>
 						</div>
@@ -77,9 +77,15 @@
 								<span>{{ item.address }}</span>
 							</div>
 						</div>
-						<div class="remark-box">
-							<span>备注:</span>
-							<span>{{ item.remark ? item.remark : '无' }}</span>
+                        <div class="remark-box-bottom">
+                            <div class="remark-box">
+                                <span>备注:</span>
+                                <span>{{ item.remark ? item.remark : '无' }}</span>
+						    </div>
+							<div class="create-person">
+								<span>创建人:</span>
+								<span>{{ item.creatorName }}</span>
+							</div>
 						</div>
 					</div>
 					<div class="order-list-bottom">
@@ -1195,7 +1201,6 @@ export default {
                             flex: 1;
                             width: 0;
                             display: flex;
-                            align-items: center;
                             >span {
                                 display: inline-block;
                                 font-size: 12px;
@@ -1211,25 +1216,48 @@ export default {
                             }
                         }
                     };
-                    .delivery-address {
-                        margin-top: 10px;
-                    };
-                    .remark-box {
+                    .remark-box-bottom {
                         display: flex;
                         margin-top: 10px;
-                        >span {
-                            display: inline-block;
-                            font-size: 12px;
-                            &:nth-child(1) {
-                                color: #9E9E9A;
-                                margin-right: 6px;
-                            };
-                            &:nth-child(2) {
-                                flex: 1;
-                                word-break: break-all;
-                                color: #9E9E9A;
+                        .remark-box {
+                            flex: 1;
+                            width: 0;
+                            display: flex;
+                            >span {
+                                display: inline-block;
+                                font-size: 12px;
+                                &:nth-child(1) {
+                                    color: #9E9E9A;
+                                    margin-right: 6px;
+                                };
+                                &:nth-child(2) {
+                                    flex: 1;
+                                    word-break: break-all;
+                                    color: #9E9E9A;
+                                }
+                            }
+                        };
+                        .create-person {
+                            flex: 1;
+                            width: 0;
+                            display: flex;
+                            >span {
+                                display: inline-block;
+                                font-size: 12px;
+                                &:nth-child(1) {
+                                    color: #9E9E9A;
+                                    margin-right: 6px;
+                                };
+                                &:nth-child(2) {
+                                    word-break: break-all;
+                                    flex: 1;
+                                    color: #101010;
+                                }
                             }
                         }
+                    };
+                    .delivery-address {
+                        margin-top: 10px;
                     }
                 };
                 .order-list-bottom {

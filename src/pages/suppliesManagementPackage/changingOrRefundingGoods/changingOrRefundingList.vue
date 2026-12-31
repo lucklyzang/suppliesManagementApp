@@ -42,7 +42,7 @@
 								<span>{{ item.createTime }}</span>
 							</div>
 							<div class="create-delivery-date-right">
-								<span>交货日期:</span>
+								<span>退货日期:</span>
 								<span>{{ item.checkTime }}</span>
 							</div>
 						</div>

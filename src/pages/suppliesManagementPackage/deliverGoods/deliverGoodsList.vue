@@ -66,7 +66,7 @@
 								<span>{{ item.createTime }}</span>
 							</div>
 							<div class="create-delivery-date-right">
-								<span>交货日期:</span>
+								<span>送货日期:</span>
 								<span>{{ item.requestTime }}</span>
 							</div>
 						</div>

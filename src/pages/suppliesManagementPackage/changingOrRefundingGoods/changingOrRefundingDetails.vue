@@ -67,7 +67,7 @@
 						<span>{{ orderMessage['createTime'] }}</span>
 					</div>
 					<div class="create-delivery-date-left">
-						<span>交货日期:</span>
+						<span>退货日期:</span>
 						<span>{{ orderMessage['checkTime'] }}</span>
 					</div>
 				</div>

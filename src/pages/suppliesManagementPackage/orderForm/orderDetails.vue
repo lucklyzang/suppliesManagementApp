@@ -76,7 +76,7 @@
 						<span>{{ orderMessage['createTime'] }}</span>
 					</div>
 					<div class="create-delivery-date-left">
-						<span>交货日期:</span>
+						<span>下单日期:</span>
 						<span>{{ orderMessage['orderTime'] }}</span>
 					</div>
 				</div>
@@ -90,9 +90,15 @@
 						<span>{{ orderMessage['address'] ? orderMessage['address'] : '无' }}</span>
 					</div>
 				</div>
-				<div class="product-list remark-box">
-					<span>备注:</span>
-					<span>{{ orderMessage['remark'] ? orderMessage['remark'] : '无' }}</span>
+                <div class="remark-box-box">
+					<div class="remark-box">
+                        <span>备注:</span>
+                        <span>{{ orderMessage['remark'] ? orderMessage['remark'] : '无' }}</span>
+				    </div>
+					<div class="create-person">
+						<span>创建人:</span>
+						<span>{{ orderMessage['creatorName'] ? orderMessage['creatorName'] : '无' }}</span>
+					</div>
 				</div>
 			</div>
             <div class="delivery-information-list" v-show="orderMessage['status'] == 50">
@@ -876,10 +882,14 @@ export default {
                         }
                     }
             };
-            .remark-box {
+            .remark-box-box {
                 display: flex;
                 margin-top: 16px;
-                >span {
+                .remark-box {
+                    flex: 1;
+                    width: 0;
+                    display: flex;
+                    >span {
                         display: inline-block;
                         font-size: 12px;
                         &:nth-child(1) {
@@ -891,8 +901,27 @@ export default {
                             flex: 1;
                             color: #000000 !important;
                         }
+                    }
+                };	
+                .create-person {
+                    flex: 1;
+                    width: 0;
+                    display: flex;
+                    >span {
+                        display: inline-block;
+                        font-size: 12px;
+                        &:nth-child(1) {
+                            color: #9E9E9A;
+                            margin-right: 6px;
+                        };
+                        &:nth-child(2) {
+                            word-break: break-all;
+                            flex: 1;
+                            color: #101010;
+                        }
+                    }
                 }
-            }	
+            }
         };
         .delivery-information-list {
             margin-bottom: 10px;
