@@ -41,10 +41,10 @@
 							<span>{{ item.productStandard }}</span>
 						</div>
 						<div class="deliver-number-content">
-							<span>{{ item.count }}</span>
+							<span>{{ formatCount(item.count) }}</span>
 						</div>
 						<div class="sales-return-content">
-                <span>{{ item.returnCount }}</span>
+                <span>{{ formatCount(item.returnCount) }}</span>
 						</div>
 						<!-- <div class="barter-content">
 							<span>{{ item.exchangeCount }}</span>
@@ -134,6 +134,22 @@ export default {
                 orderId: this.orderId
             }
         })
+    },
+
+    // 金额保留三位小数，返回数字类型，修复精度问题
+    formatPrice(num) {
+        const resultNum = Number(num);
+        if (typeof resultNum !== 'number' || isNaN(resultNum)) return "0.000";
+            const value = Math.round(resultNum * 1000) / 1000;
+            return value.toFixed(3);
+    },
+
+    // 数量保留二位小数，返回数字类型，修复精度问题
+    formatCount(num) {
+        const resultNum = Number(num);
+        if (typeof resultNum !== 'number' || isNaN(resultNum)) return "0.00";
+            const value = Math.round(resultNum * 100) / 100;
+            return value.toFixed(2);
     },
      
     // 查询出库单详情
