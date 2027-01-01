@@ -25,9 +25,9 @@
 					<div class="sales-return-cell">
 						<span>退货数</span>
 					</div>
-					<div class="barter-cell">
+					<!-- <div class="barter-cell">
 						<span>换货数</span>
-					</div>
+					</div> -->
 					<div class="unit-cell">
 						<span>单位</span>
 					</div>
@@ -46,9 +46,9 @@
 						<div class="sales-return-content">
                 <span>{{ item.returnCount }}</span>
 						</div>
-						<div class="barter-content">
+						<!-- <div class="barter-content">
 							<span>{{ item.exchangeCount }}</span>
-						</div>
+						</div> -->
 						<div class="unit-content">
 							<span>{{ item.productUnitName }}</span>
 						</div>
