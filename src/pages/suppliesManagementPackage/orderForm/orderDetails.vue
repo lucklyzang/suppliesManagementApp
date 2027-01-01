@@ -57,6 +57,26 @@
 							</div>
 						</div>
 					</div>
+                    <div class="product-right product-right-other">
+						<div class="product-number-box">
+							<span>下单数量:</span>
+							<span>{{ formatCount(item.count) }}</span>
+						</div>
+						<div class="product-total-price">
+							<span>收货数量:</span>
+							<span>{{ item.receiveCount || item.receiveCount === 0 ? formatCount(item.receiveCount) : '' }}</span>
+						</div>
+					</div>
+					<div class="product-right">
+						<div class="product-number-box">
+							<span>送货数量:</span>
+							<span>{{ item.outCount || item.outCount === 0 ? formatCount(item.outCount) : '' }}</span>
+						</div>
+						<div class="product-total-price">
+							<span>收货金额:</span>
+							<span>{{ `￥${formatPrice(item.totalPrice)}` }}</span>
+						</div>
+					</div>
 					<div class="product-right">
 						<div class="product-number-box">
 							<span>数量:</span>
@@ -164,6 +184,26 @@
 									{{ `/${item.productUnitName}` }}
 								</span>
 							</div>
+						</div>
+					</div>
+                    <div class="product-right product-right-other">
+						<div class="product-number-box">
+							<span>下单数量:</span>
+							<span>{{ formatCount(item.count) }}</span>
+						</div>
+						<div class="product-total-price">
+							<span>退货数量:</span>
+							<span>{{ item.returnCount || item.returnCount === 0 ? formatCount(item.returnCount) : '' }}</span>
+						</div>
+					</div>
+					<div class="product-right">
+						<div class="product-number-box">
+							<span>送货数量:</span>
+							<span>{{ item.outCount || item.outCount === 0 ? formatCount(item.outCount) : '' }}</span>
+						</div>
+						<div class="product-total-price">
+							<span>退货金额:</span>
+							<span>{{ `￥${formatPrice(item.totalPrice)}` }}</span>
 						</div>
 					</div>
 					<div class="product-right">
@@ -738,6 +778,9 @@ export default {
                 border-bottom: 1px solid #BBBBBB;
                 display: flex;
                 align-items: center;
+                width: 100%;
+				overflow-x: auto;
+				white-space: nowrap;
                 .product-left {
                     margin-right: 10px;
                     img {
@@ -746,10 +789,7 @@ export default {
                     }
                 };
                 .product-center {
-                    flex: 1;
                     margin-right: 10px;
-                    overflow-x: auto;
-					white-space: nowrap;
                     .product-name {
                         overflow-x: auto;
 						white-space: nowrap;
@@ -782,7 +822,7 @@ export default {
                     }
                 };
                 .product-right {
-                    width: 110px;
+                    margin-right: 10px;
                     display: flex;
                     flex-direction: column;
                     justify-content: center;
@@ -816,7 +856,18 @@ export default {
                             }
                         }
                     }
-                }
+                };
+                .product-right-other {
+					 .product-total-price {
+						 >span {
+							 &:nth-child(2) {
+								color: #101010;
+								flex: 1;
+								word-break: break-all
+							 }
+						 }
+					 }
+				 }
             }
         };
         .total-prices {

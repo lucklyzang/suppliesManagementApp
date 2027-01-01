@@ -606,7 +606,6 @@ export default {
                             flex: 1;
                             width: 0;
                             display: flex;
-                            align-items: center;
                             >span {
                                 display: inline-block;
                                 font-size: 12px;
